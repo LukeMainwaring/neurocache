@@ -97,3 +97,4 @@ Key patterns:
 -   Editing backend Python? See `.claude/rules/backend/code-conventions.md` first — filename, typing, naming conventions, SQLAlchemy/Pydantic patterns, module re-export convention.
 -   Editing the frontend chat UI, `useChat`, message rendering, or tool-call panels? See `.claude/rules/frontend/vercel-ai-sdk.md` first — pinned UI docs at `docs/vercel-ai-sdk-ui.txt` cover the UI surface only; the backend SSE stream is the source of truth; `ChatMessage` typing must stay threaded through every `UseChatHelpers` site.
 -   Editing frontend code in general? See `.claude/rules/frontend/code-conventions.md` first — import-alias scope, shadcn/ui usage, kebab-case filenames, `cn()` from `@/lib/utils`, memoization policy.
+-   Writing code in any language here? See `docs/agents/conventions.md` — the cross-cutting "why" behind naming, intent-carrying docstrings, and where rationale lives. The language-specific `.claude/rules/` files carry the detail.
