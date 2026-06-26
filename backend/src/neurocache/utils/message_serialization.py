@@ -7,7 +7,7 @@ Also manages RAG source metadata attachment across all three formats.
 
 from typing import Any
 
-from pydantic_ai.messages import BuiltinToolReturnPart, ModelMessage, ModelMessagesTypeAdapter, ModelResponse
+from pydantic_ai.messages import ModelMessage, ModelMessagesTypeAdapter, ModelResponse, NativeToolReturnPart
 from pydantic_ai.ui.vercel_ai import VercelAIAdapter
 from pydantic_ai.ui.vercel_ai.request_types import TextUIPart, UIMessage
 
@@ -63,7 +63,7 @@ def extract_web_sources(messages: list[ModelMessage]) -> list[WebSource]:
     for msg in messages:
         if isinstance(msg, ModelResponse):
             for part in msg.parts:
-                if isinstance(part, BuiltinToolReturnPart) and part.tool_name == "web_search":
+                if isinstance(part, NativeToolReturnPart) and part.tool_name == "web_search":
                     sources.extend(_extract_web_sources_from_content(part.content))
     return sources
 
